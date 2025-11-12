@@ -1,0 +1,6 @@
+@visual_softech_your_name_backend_HostAddress = http://localhost:5059
+
+GET {{visual_softech_your_name_backend_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
