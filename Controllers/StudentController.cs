@@ -34,69 +34,7 @@ namespace visual_softech_your_name_backend.Controllers
             return Ok(s);
         }
 
-        //[HttpPost]
-        //public IActionResult Create([FromForm] Student student)
-        //{
-        //    //string subjectString = string.Join(",", student.Subjects);
 
-        //    //Student s = new Student
-        //    //{
-        //    //    Name = student.Name,
-        //    //    Age = student.Age,
-        //    //    DateOfBirth = student.DateOfBirth,
-        //    //    Address = student.Address,
-        //    //    State = student.State,
-        //    //    PhoneNumber = student.PhoneNumber,
-        //    //    Subjects = subjectString,
-        //    //    Photos = student.Photos
-        //    //};
-
-        //    //_db.Students.Add(s);
-        //    //_db.SaveChanges();
-
-        //    //return Ok("Student Created");
-        //    if (student == null)
-        //        return BadRequest("Invalid student data.");
-
-        //    string filePath = null;
-
-        //    // ✅ Save image if provided (max 2 KB)
-        //    if (student.Photo != null && student.Photo.Length > 0)
-        //    {
-        //        if (student.Photo.Length > 2 * 1024)
-        //            return BadRequest("Image size exceeds 2 KB limit.");
-
-        //        // Save in "uploads" folder in current working directory
-        //        string uploadDir = Path.Combine(Directory.GetCurrentDirectory(), "uploads");
-        //        if (!Directory.Exists(uploadDir))
-        //            Directory.CreateDirectory(uploadDir);
-
-        //        filePath = Guid.NewGuid().ToString() + Path.GetExtension(student.Photo.FileName);
-        //        string fullPath = Path.Combine(uploadDir, filePath);
-
-        //        using (var stream = new FileStream(fullPath, FileMode.Create))
-        //        {
-        //            student.Photo.CopyTo(stream);
-        //        }
-        //    }
-
-        //    var s = new Student
-        //    {
-        //        Name = student.Name,
-        //        Age = student.Age,
-        //        DateOfBirth = student.DateOfBirth,
-        //        Address = student.Address,
-        //        State = student.State,
-        //        PhoneNumber = student.PhoneNumber,
-        //        Subjects = string.Join(",", student.Subjects),
-        //        Photo = student.Photo
-        //    };
-
-        //    _db.Students.Add(student);
-        //    _db.SaveChanges();
-
-        //    return Ok("Student created successfully");
-        //}
         [HttpPost]
         public IActionResult Create([FromForm] Student model)
         {
@@ -118,7 +56,6 @@ namespace visual_softech_your_name_backend.Controllers
                 model.Photo.CopyTo(fs);
             }
 
-            // Create entity to persist (avoid relying on NotMapped property)
             var student = new Student
             {
                 Name = model.Name,
@@ -127,7 +64,7 @@ namespace visual_softech_your_name_backend.Controllers
                 Address = model.Address,
                 State = model.State,
                 PhoneNumber = model.PhoneNumber,
-                Subjects = model.Subjects, // expect comma-separated string from client
+                Subjects = model.Subjects, 
                 Photos = savedFileName
             };
 
@@ -137,35 +74,12 @@ namespace visual_softech_your_name_backend.Controllers
             return Ok(new { Message = "Student created successfully", Image = savedFileName });
         }
 
-        //[HttpPut("{id}")]
-        //public IActionResult Update(int id, [FromBody] Student student)
-        //{
-        //    var s = _db.Students.Find(id);
-        //    if (s == null)
-        //        return NotFound("Not found");
-
-        //    s.Name = student.Name;
-        //    s.Age = student.Age;
-        //    s.DateOfBirth = student.DateOfBirth;
-        //    s.Address = student.Address;
-        //    s.State = student.State;
-        //    s.PhoneNumber = student.PhoneNumber;
-        //    s.Subjects = string.Join(",", student.Subjects);
-        //    //s.Photos = student.Photos;
-
-
-        //    _db.SaveChanges();
-
-        //    return Ok("Updated");
-        //}
-
         [HttpPut("{id}")]
         public IActionResult Update(int id, [FromForm] Student model)
         {
             var s = _db.Students.Find(id);
             if (s == null) return NotFound("Not found");
 
-            // Handle new uploaded photo if present
             if (model.Photo != null && model.Photo.Length > 0)
             {
                 if (model.Photo.Length > 2 * 1024)
@@ -197,7 +111,7 @@ namespace visual_softech_your_name_backend.Controllers
             s.Address = model.Address;
             s.State = model.State;
             s.PhoneNumber = model.PhoneNumber;
-            s.Subjects = model.Subjects; // expect comma-separated
+            s.Subjects = model.Subjects; 
 
             _db.SaveChanges();
 
